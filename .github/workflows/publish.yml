@@ -1,0 +1,21 @@
+name: Publish
+# Runs when a GitHub release is published. PyPI trusts this repository and this
+# file by name (trusted publishing), so no token is stored.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - run: uv run --with pytest pytest -q
+      - run: uv build
+      - run: uv publish --trusted-publishing always
