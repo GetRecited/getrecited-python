@@ -15,6 +15,7 @@ class ClientTests(unittest.TestCase):
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(request.full_url, "https://getrecited.com/api/v1/brands")
             self.assertEqual(request.get_header("Authorization"), "Bearer ctx_test")
+            self.assertEqual(request.get_header("User-agent"), "getrecited-python")
 
     def test_every_read_uses_its_fixed_path(self):
         response = MagicMock()

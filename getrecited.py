@@ -13,6 +13,8 @@ from uuid import UUID
 
 # A readiness check reads a whole site before it answers.
 RUN_TIMEOUT_SECONDS = 100
+# The site refuses urllib's own name.
+USER_AGENT = "getrecited-python"
 
 
 class GetRecitedError(Exception):
@@ -39,7 +41,7 @@ class GetRecited:
         self._api_key, self._base_url = api_key, base_url.rstrip("/")
 
     def _get(self, path, payload=None, timeout=10):
-        headers = {"Authorization": f"Bearer {self._api_key}", "Accept": "application/json"}
+        headers = {"Authorization": f"Bearer {self._api_key}", "Accept": "application/json", "User-Agent": USER_AGENT}
         data = None
         if payload is not None:
             headers["Content-Type"] = "application/json"
